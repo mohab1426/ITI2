@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}DTL Lab 2{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'dtl_lab/css/base.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <nav class="navbar">
+        <a href="{% url 'dtl_lab:home' %}" class="brand">Lab2 &middot; DTL</a>
+        <div class="nav-links">
+            <a href="{% url 'dtl_lab:profile_card' %}">Profile Card</a>
+            <a href="{% url 'dtl_lab:store' %}">Mini Store</a>
+            <a href="{% url 'dtl_lab:quiz' %}">Quiz Game</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>Lab 2 &mdash; Django Template Language (Variables, Filters, Tags) &amp; Static CSS</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{% extends 'dtl_lab/base.html' %}
+{% load static %}
+
+{% block title %}Mini Store - Filters{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'dtl_lab/css/store.css' %}">{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Project 2: {{ store_name }} <span class="badge">Filters</span></h1>
+
+<div class="product-grid">
+    {% for p in products %}
+    <div class="product-card {% if p.stock == 0 %}out-of-stock{% endif %}">
+        <h3>{{ p.name|default:"Unnamed product"|title }}</h3>
+        <p class="price">${{ p.price|floatformat:2 }}</p>
+        <p class="desc">{{ p.desc|truncatewords:10 }}</p>
+        <p class="meta">Added: {{ p.added|date:"d M Y" }}</p>
+        <p class="meta">Stock: {{ p.stock|default_if_none:"N/A" }}
+            {% if p.stock == 0 %}<span class="tag-out">OUT OF STOCK</span>{% endif %}
+        </p>
+        <p class="upper-name">{{ p.name|upper }}</p>
+    </div>
+    {% empty %}
+    <p>No products available.</p>
+    {% endfor %}
+</div>
+
+<p class="explain">
+    This page demonstrates DTL filters: <code>default</code>, <code>title</code>,
+    <code>floatformat:2</code>, <code>truncatewords:10</code>, <code>date:"d M Y"</code>,
+    <code>default_if_none</code>, and <code>upper</code>.
+</p>
+{% endblock %}

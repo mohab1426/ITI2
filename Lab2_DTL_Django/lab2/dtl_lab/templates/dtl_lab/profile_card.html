@@ -1,0 +1,37 @@
+{% extends 'dtl_lab/base.html' %}
+{% load static %}
+
+{% block title %}Profile Card - Variables{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'dtl_lab/css/profile_card.css' %}">{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Project 1: Profile Card <span class="badge">Variables</span></h1>
+
+<div class="profile-card">
+    <div class="avatar">{{ student.name|slice:":1" }}</div>
+
+    <h2>{{ student.name }}</h2>
+    <p class="muted">{{ student.major }} student at {{ student.university }}</p>
+
+    <ul class="info-list">
+        <li><strong>Year:</strong> {{ student.year }}</li>
+        <li><strong>GPA:</strong> {{ student.gpa }}</li>
+        <li><strong>First skill:</strong> {{ student.skills.0 }}</li>
+        <li><strong>Total skills:</strong> {{ student.skills|length }}</li>
+        <li><strong>Available for internship:</strong> {{ student.is_available_for_internship }}</li>
+        <li><strong>Today:</strong> {{ today }}</li>
+    </ul>
+
+    <div class="skills">
+        {% for skill in student.skills %}
+            <span class="pill">{{ skill }}</span>
+        {% endfor %}
+    </div>
+</div>
+
+<p class="explain">
+    This page shows plain variable output ( <code>student.name</code> ), dictionary/dot-notation lookups
+    ( <code>student.university</code> ), list indexing ( <code>student.skills.0</code> ), and a variable
+    combined with a filter ( <code>student.skills|length</code> ).
+</p>
+{% endblock %}

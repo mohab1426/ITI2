@@ -1,0 +1,54 @@
+{% extends 'dtl_lab/base.html' %}
+{% load static %}
+
+{% block title %}Quiz Game - Tags{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'dtl_lab/css/quiz.css' %}">{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Project 3: DTL Quiz Game <span class="badge">Tags</span></h1>
+
+{% if score is not None %}
+    <div class="result-box
+        {% if score == total %}result-perfect
+        {% elif score >= 2 %}result-good
+        {% else %}result-low
+        {% endif %}">
+        <h2>You scored {{ score }} / {{ total }}</h2>
+        {% if score == total %}
+            <p>Excellent! Full marks.</p>
+        {% elif score >= 2 %}
+            <p>Good job, keep practicing!</p>
+        {% else %}
+            <p>Review DTL tags and try again.</p>
+        {% endif %}
+    </div>
+{% endif %}
+
+<form method="post" action="{% url 'dtl_lab:quiz' %}">
+    {% csrf_token %}
+    {% for item in questions %}
+        {% with q_index=forloop.counter0 %}
+        <div class="question-block">
+            <p class="q-text">{{ forloop.counter }}. {{ item.q }}</p>
+            {% for choice in item.choices %}
+                <label class="choice">
+                    <input type="radio" name="q{{ q_index }}" value="{{ choice }}" required>
+                    {{ choice }}
+                </label>
+            {% endfor %}
+        </div>
+        {% endwith %}
+        {% if not forloop.last %}<hr>{% endif %}
+    {% endfor %}
+    <button type="submit" class="submit-btn">Submit Answers</button>
+</form>
+
+<p class="explain">
+    This page demonstrates DTL tags: <code>{% templatetag openblock %} for {% templatetag closeblock %}</code>
+    with <code>forloop.counter</code> / <code>forloop.counter0</code> / <code>forloop.last</code>, nested
+    <code>{% templatetag openblock %} if / elif / else {% templatetag closeblock %}</code>,
+    <code>{% templatetag openblock %} with {% templatetag closeblock %}</code>,
+    <code>{% templatetag openblock %} csrf_token {% templatetag closeblock %}</code>,
+    and <code>{% templatetag openblock %} url {% templatetag closeblock %}</code>.
+</p>
+{% endblock %}

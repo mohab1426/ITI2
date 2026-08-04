@@ -1,0 +1,30 @@
+{% extends 'dtl_lab/base.html' %}
+
+{% block title %}Home - Lab 2{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Django Template Language Lab</h1>
+    <p>Three mini projects, each demonstrating a different DTL concept and each styled with its own CSS file.</p>
+</section>
+
+<section class="cards">
+    <a class="card" href="{% url 'dtl_lab:profile_card' %}">
+        <h2>1. Profile Card</h2>
+        <p class="tag">DTL Variables</p>
+        <p>Displays student info using {% templatetag openvariable %} variable {% templatetag closevariable %} and dot-notation lookups.</p>
+    </a>
+
+    <a class="card" href="{% url 'dtl_lab:store' %}">
+        <h2>2. Mini Store</h2>
+        <p class="tag">DTL Filters</p>
+        <p>Product list styled with filters like upper, floatformat, default, truncatewords.</p>
+    </a>
+
+    <a class="card" href="{% url 'dtl_lab:quiz' %}">
+        <h2>3. Quiz Game</h2>
+        <p class="tag">DTL Tags</p>
+        <p>A small quiz using {% templatetag openblock %} for {% templatetag closeblock %}, if/elif, and with.</p>
+    </a>
+</section>
+{% endblock %}
